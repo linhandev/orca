@@ -24,7 +24,7 @@ on:
       phase:
         description: 'What to prove; behavior includes privacy'
         type: choice
-        options: [behavior, short, cold, privacy, privacy-repeat, performance, memory]
+        options: [trust, behavior, short, cold, privacy, privacy-repeat, performance, memory]
 permissions:
   contents: read
 concurrency:
@@ -50,6 +50,8 @@ jobs:
       - uses: ./.github/actions/install-node-dependencies
         with:
           native-runtime: node
+      - name: Real helper
+        run: node config/scripts/scratch-nested/real-helper.mjs
       - uses: ./.github/actions/build-bun-aot-runtime-asset
         with:
           out-dir: ${{ runner.temp }}/bun-aot-runtime

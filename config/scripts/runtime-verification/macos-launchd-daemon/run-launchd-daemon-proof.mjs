@@ -326,6 +326,9 @@ function proveBehavior() {
 }
 if (process.argv[2] === 'performance' || process.argv[2] === 'memory') {
   runPhase(process.argv[2])
+} else if (process.argv[2] === 'trust') {
+  runPhase('trust')
+  runPhase('delivery')
 } else if (process.argv[2] === 'cold') {
   measureColdLaunches()
 } else if (process.argv[2] === 'short') {

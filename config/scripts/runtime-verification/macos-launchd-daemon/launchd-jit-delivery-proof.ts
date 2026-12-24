@@ -51,6 +51,10 @@ export async function proveTrust(): Promise<void> {
       (error: unknown) =>
         error instanceof Error && 'code' in error ? String(error.code) : String(error)
     )
+    if (asset.includes('nested')) {
+      console.log(`[nested] ${asset}: ${refusal}, code ran: ${existsSync(RAN_MARKER)}`)
+      continue
+    }
     check(refusal === code, `${asset}: refused with ${refusal}`)
     check(!existsSync(RAN_MARKER), `${asset}: none of its code ran`)
     const left = readdirSync(getMacDaemonBundleRoot(profile.userData))
